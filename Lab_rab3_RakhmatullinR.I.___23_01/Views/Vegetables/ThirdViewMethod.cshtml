@@ -1,0 +1,42 @@
+@model Dictionary<char, List<Lab_rab3_RakhmatullinR.I.___23_01.Models.Vegetable>>
+@{
+    ViewData["Title"] = "Овощи, сгруппированные по первой букве";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-warning">@ViewBag.Error</div>
+}
+else if (Model == null || !Model.Any())
+{
+    <p>Нет данных для отображения.</p>
+}
+else
+{
+    @foreach (var group in Model)
+    {
+        <div class="card mb-3" style="max-width: 400px;">
+            <div class="card-header bg-primary text-white d-flex justify-content-between">
+                <strong>Буква: @group.Key</strong>
+                <span class="badge bg-light text-dark">@group.Value.Count шт.</span>
+            </div>
+            <ul class="list-group list-group-flush">
+                @foreach (var vegetable in group.Value)
+                {
+                    <li class="list-group-item">&bull; @vegetable.Name</li>
+                }
+            </ul>
+        </div>
+    }
+}
+
+<div class="mt-3">
+    <a asp-controller="Vegetables" asp-action="FirstViewMethod"  class="btn btn-secondary">
+        &larr; К списку
+    </a>
+    <a asp-controller="Vegetables" asp-action="SecondViewMethod" class="btn btn-secondary ms-2">
+        &larr; К таблице
+    </a>
+</div>
